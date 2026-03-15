@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitcoin Live Price</title>
+
+<style>
+body{
+font-family: Arial;
+background:black;
+color:#00ff99;
+text-align:center;
+margin-top:30vh;
+}
+
+.price{
+font-size:60px;
+font-weight:bold;
+}
+
+.label{
+font-size:22px;
+color:white;
+}
+
+.time{
+margin-top:20px;
+font-size:16px;
+color:#aaa;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="label">Bitcoin Price (USD)</div>
+<div class="price" id="btc">$...</div>
+<div class="time" id="time"></div>
+
+<script>
+
+async function getPrice(){
+let response = await fetch("https://api.coindesk.com/v1/bpi/currentprice/BTC.json");
+let data = await response.json();
+
+let price = data.bpi.USD.rate;
+document.getElementById("btc").innerHTML = "$"+price;
+
+let now = new Date();
+document.getElementById("time").innerHTML =
+"Updated: " + now.toLocaleTimeString();
+}
+
+getPrice();
+setInterval(getPrice,10000);
+
+</script>
+
+</body>
+</html>
